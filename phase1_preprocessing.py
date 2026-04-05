@@ -118,11 +118,25 @@ def perform_data_splitting(X, y):
     print(f"Testing Set:    {len(X_test)} samples")
     
     return X_train, X_val, X_test, y_train, y_val, y_test
-
+def plot_class_distribution(labels, class_names):
+    """Generates a bar chart to prove the dataset is balanced for the proposal."""
+    unique, counts = np.unique(labels, return_counts=True)
+    
+    plt.figure(figsize=(12, 5))
+    plt.bar(class_names[unique], counts, color='teal')
+    plt.title('ISL Dataset Class Distribution')
+    plt.xlabel('Classes')
+    plt.ylabel('Number of Images')
+    plt.xticks(rotation=90)
+    plt.tight_layout()
+    plt.savefig('class_distribution_eda.png')
+    print("\nSaved 'class_distribution_eda.png' to your folder. (Include this in your report!)")
+    # plt.show() # Uncomment if you want the popup window to appear
 if __name__ == "__main__":
     X, y, class_names = load_and_extract_data()
     
     if X is not None:
+        plot_class_distribution(y, class_names)
         X_train, X_val, X_test, y_train, y_val, y_test = perform_data_splitting(X, y)
         
         print("\nSaving feature arrays to disk (.npy)...")
